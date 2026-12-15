@@ -147,3 +147,6 @@ WHERE status = 'delivered';
 SELECT SUM(amount) 
 FROM deliveries
 WHERE status = 'pending';
+
+--je vais calculer le nombre total de livraisons.
+SELECT COUNT(*) FROM deliveries;
