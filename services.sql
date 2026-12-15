@@ -109,3 +109,6 @@ SELECT * FROM deliveries WHERE status = 'delivered';
 
 --je vais rechercher les livraisons dont le montant dépasse 500 DH.
 SELECT * FROM deliveries WHERE amount > 500.00;
+
+--je vais afficher les livraisons effectuées entre deux dates.
+SELECT * FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-30';
