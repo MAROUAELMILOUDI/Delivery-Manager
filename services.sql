@@ -130,7 +130,10 @@ SELECT * FROM deliveries
 ORDER BY amount DESC
 LIMIT 5;
 
---je vais afficher les 10 dernières livraisons enregistrées
+--je vais afficher les 10 dernières livraisons enregistrées.
 SELECT * FROM deliveries
 ORDER BY order_reference DESC
 LIMIT 10;
+
+--je vais calculer le montant total des livraisons.
+SELECT SUM(amount) FROM deliveries;
