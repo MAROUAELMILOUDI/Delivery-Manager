@@ -163,3 +163,6 @@ LIMIT 1;
 SELECT * FROM deliveries
 ORDER BY amount ASC
 LIMIT 1;
+
+--je vais calculer le montant total des livraisons effectuées pendant un mois précis.
+SELECT * FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-30' AND status IN('delivered');
