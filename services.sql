@@ -86,6 +86,7 @@ VALUES
 ('ORD-029', 'Skincare products', 240.00, 'delivered', '2026-03-29', 5),
 ('ORD-030', 'Home decoration', 580.00, 'pending', '2026-04-30', 6);
 
+-- je vais afficher toutes les livraisons enregistrées.
 SELECT * FROM deliveries;
 
 --je vais modifier une livraison existante
@@ -99,3 +100,9 @@ SELECT * FROM deliveries;
 DELETE FROM deliveries WHERE id = 36;
 
 SELECT * FROM deliveries;
+
+-- je vais afficher uniquement les livraisons en attente
+SELECT * FROM deliveries WHERE status = 'pending';
+
+--je vais afficher uniquement les livraisons effectuées.
+SELECT * FROM deliveries WHERE status = 'delivered';
