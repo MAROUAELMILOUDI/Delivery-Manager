@@ -129,3 +129,8 @@ ORDER BY amount DESC;
 SELECT * FROM deliveries
 ORDER BY amount DESC
 LIMIT 5;
+
+--je vais afficher les 10 dernières livraisons enregistrées
+SELECT * FROM deliveries
+ORDER BY order_reference DESC
+LIMIT 10;
