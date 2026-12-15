@@ -106,3 +106,6 @@ SELECT * FROM deliveries WHERE status = 'pending';
 
 --je vais afficher uniquement les livraisons effectuées.
 SELECT * FROM deliveries WHERE status = 'delivered';
+
+--je vais rechercher les livraisons dont le montant dépasse 500 DH.
+SELECT * FROM deliveries WHERE amount > 500.00;
