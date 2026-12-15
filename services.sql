@@ -1,11 +1,8 @@
-DROP DATABASE delivery_service;
-
-SHOW DATABASES;
-CREATE DATABASE services_DB;
+CREATE DATABASE delivery_service;
 
 SHOW DATABASES;
 
-USE services_DB;
+USE delivery_service;
 DROP TABLE couriers;
 CREATE TABLE couriers(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -16,11 +13,11 @@ CREATE TABLE couriers(
 );
 
 
-USE services_DB;
+USE delivery_service;
 
 CREATE TABLE deliveries(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    order_reference VARCHAR(100) NOT NULL,
+    order_reference VARCHAR(100) UNIQUE NOT NULL,
     description TEXT,
     amount DECIMAL(10, 2) NOT NULL,
     status VARCHAR(20) NOT NULL CHECK( status IN ('pending', 'delivered')),
@@ -36,7 +33,7 @@ DESCRIBE couriers;
 DESCRIBE deliveries;
 
 
-USE services_DB;
+USE delivery_service;
 
 
 --je vais insérer au minimum 6 livreurs dans couriers.
@@ -51,7 +48,7 @@ VALUES
 
 SELECT * FROM couriers;
 
-USE services_DB;
+USE delivery_service;
 
 INSERT INTO deliveries(order_reference, description, amount, status, delivery_date, courier_id)
 VALUES
@@ -86,6 +83,7 @@ VALUES
 ('ORD-029', 'Skincare products', 240.00, 'delivered', '2026-03-29', 5),
 ('ORD-030', 'Home decoration', 580.00, 'pending', '2026-04-30', 6);
 
+
 -- je vais afficher toutes les livraisons enregistrées.
 SELECT * FROM deliveries;
 
@@ -104,6 +102,7 @@ SELECT * FROM deliveries;
 -- je vais afficher uniquement les livraisons en attente
 SELECT * FROM deliveries WHERE status = 'pending';
 
+
 --je vais afficher uniquement les livraisons effectuées.
 SELECT * FROM deliveries WHERE status = 'delivered';
 
@@ -119,7 +118,14 @@ SELECT * FROM deliveries WHERE courier_id = 1;
 --je vais rechercher les livraisons dont la description contient un mot précis.
 SELECT * FROM deliveries WHERE description LIKE '%Furniture%';
 
+
+-- je vais afficher toute
 --je vais afficher les livraisons triées par date ou par montant.
 SELECT * FROM deliveries
 ORDER BY amount DESC;
 
+
+--je vais afficher les 5 livraisons ayant les montants les plus élevés.
+SELECT * FROM deliveries
+ORDER BY amount DESC
+LIMIT 5;
