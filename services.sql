@@ -143,3 +143,7 @@ SELECT SUM(amount)
 FROM deliveries
 WHERE status = 'delivered';
 
+--je vais calculer le montant total des livraisons en attente.
+SELECT SUM(amount) 
+FROM deliveries
+WHERE status = 'pending';
