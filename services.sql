@@ -1,8 +1,12 @@
-CREATE DATABASE delivery_service;
+DROP DATABASE delivery_service;
+
+SHOW DATABASES;
+CREATE DATABASE services_DB;
 
 SHOW DATABASES;
 
-USE delivery_service;
+USE services_DB;
+DROP TABLE couriers;
 CREATE TABLE couriers(
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) UNIQUE NOT NULL,
@@ -12,7 +16,9 @@ CREATE TABLE couriers(
 );
 
 
-USE delivery_service;
+USE services_DB;
+
+DROP TABLE deliveries;
 CREATE TABLE deliveries(
     id INT AUTO_INCREMENT PRIMARY KEY,
     order_reference VARCHAR(100) NOT NULL,
@@ -30,4 +36,19 @@ DESCRIBE couriers;
 
 DESCRIBE deliveries;
 
-SHOW CREATE TABLE deliveries;
+
+USE services_DB;
+
+
+--je vais insérer au minimum 6 livreurs dans couriers.
+INSERT INTO couriers(name, phone, vehicle_type)
+VALUES
+('LOLA', '0675439821', 'car'),
+('Sara', '9075325489', 'car'),
+('Hafssa', '1234567890', 'motorcycle'),
+('Walid', '987654320', 'car'),
+('Reda', '5668734233', 'car'),
+('HAHA', '1234567', 'motorcycle');
+
+SELECT * FROM couriers;
+
