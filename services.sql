@@ -95,4 +95,7 @@ WHERE id = 36;
 
 SELECT * FROM deliveries;
 
---
+--je vais supprimer une livraison existante.
+DELETE FROM deliveries WHERE id = 36;
+
+SELECT * FROM deliveries;
