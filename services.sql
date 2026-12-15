@@ -153,3 +153,8 @@ SELECT COUNT(*) FROM deliveries;
 
 --je vais calculer le montant moyen des livraisons.
 SELECT AVG(amount) FROM deliveries;
+
+--je vais identifier la livraison ayant le montant le plus élevé.
+SELECT * FROM deliveries
+ORDER BY amount DESC
+LIMIT 1;
