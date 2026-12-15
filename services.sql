@@ -158,3 +158,8 @@ SELECT AVG(amount) FROM deliveries;
 SELECT * FROM deliveries
 ORDER BY amount DESC
 LIMIT 1;
+
+--je vais identifier la livraison ayant le montant le moins élevé.
+SELECT * FROM deliveries
+ORDER BY amount ASC
+LIMIT 1;
