@@ -115,3 +115,6 @@ SELECT * FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-3
 
 --je vais rechercher les livraisons associées à un livreur précis.
 SELECT * FROM deliveries WHERE courier_id = 1;
+
+--je vais rechercher les livraisons dont la description contient un mot précis.
+SELECT * FROM deliveries WHERE description LIKE '%Furniture%'
