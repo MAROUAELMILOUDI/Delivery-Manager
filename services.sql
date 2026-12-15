@@ -150,3 +150,6 @@ WHERE status = 'pending';
 
 --je vais calculer le nombre total de livraisons.
 SELECT COUNT(*) FROM deliveries;
+
+--je vais calculer le montant moyen des livraisons.
+SELECT AVG(amount) FROM deliveries;
