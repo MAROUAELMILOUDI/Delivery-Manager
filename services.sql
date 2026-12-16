@@ -202,3 +202,15 @@ deliveries.courier_id
 FROM couriers
 INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id AND deliveries.status = 'pending';
+
+--je vais calculer le montant total des livraisons pour chaque livreur.
+USE delivery_service;
+SELECT 
+couriers.name, 
+deliveries.courier_id,
+SUM(deliveries.amount) AS total_deliveries
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name
+ORDER BY total_deliveries DESC;
