@@ -249,3 +249,12 @@ FROM deliveries
 GROUP BY mois
 ORDER BY total_deliveries_amount DESC
 LIMIT 1;
+
+--je vais afficher les livraisons dont le montant est supérieur à la moyenne des livraisons.
+USE delivery_service;
+SELECT
+order_reference, 
+amount
+FROM deliveries
+WHERE amount > ( SELECT AVG(amount) FROM deliveries)
+ORDER BY amount DESC;
