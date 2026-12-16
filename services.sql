@@ -226,3 +226,16 @@ INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id AND deliveries.status = 'delivered'
 GROUP BY couriers.id, couriers.name
 ORDER BY total_deliveries DESC;
+
+--je vais identifier les livreurs dont le montant total des livraisons dépasse 5 000 DH.
+USE delivery_service;
+SELECT
+couriers.name, 
+deliveries.courier_id,
+SUM(deliveries.amount) AS total_deliveries_amount
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name
+HAVING total_deliveries_amount > 5000
+ORDER BY total_deliveries_amount DESC;
