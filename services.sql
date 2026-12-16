@@ -183,3 +183,14 @@ FROM couriers
 INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id
 ORDER BY deliveries.courier_id ASC;
+
+--je vais afficher tous les livreurs avec le nombre de livraisons associées, y compris ceux qui n'ont effectué aucune livraison.
+SELECT 
+couriers.name, 
+deliveries.courier_id,
+COUNT(deliveries.order_reference) AS total_deliveries
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name
+ORDER BY total_deliveries DESC;
