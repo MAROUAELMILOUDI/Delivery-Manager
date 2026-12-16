@@ -208,9 +208,21 @@ USE delivery_service;
 SELECT 
 couriers.name, 
 deliveries.courier_id,
-SUM(deliveries.amount) AS total_deliveries
+SUM(deliveries.amount) AS total_deliveries_amount
 FROM couriers
 INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id
+GROUP BY couriers.id, couriers.name
+ORDER BY total_deliveries_amount DESC;
+
+--   je vais calculer le nombre de livraisons effectuées par chaque livreur.
+USE delivery_service;
+SELECT DISTINCT
+couriers.name, 
+deliveries.courier_id,
+count(deliveries.status) AS total_deliveries
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id AND deliveries.status = 'delivered'
 GROUP BY couriers.id, couriers.name
 ORDER BY total_deliveries DESC;
