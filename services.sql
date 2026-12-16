@@ -166,3 +166,10 @@ LIMIT 1;
 
 --je vais calculer le montant total des livraisons effectuées pendant un mois précis.
 SELECT * FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-30' AND status IN('delivered');
+
+
+--je vais calculer le nombre total des livraisons effectuées pendant un mois précis.
+SELECT COUNT(*) FROM deliveries 
+WHERE delivery_date 
+BETWEEN '2026-12-01' AND '2026-12-30' 
+AND status IN('delivered');
