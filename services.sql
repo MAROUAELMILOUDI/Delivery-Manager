@@ -194,3 +194,11 @@ INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id
 GROUP BY couriers.id, couriers.name
 ORDER BY total_deliveries DESC;
+
+--je vais identifier les livreurs qui n'ont encore effectué aucune livraison.
+SELECT DISTINCT
+couriers.name, 
+deliveries.courier_id
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id AND deliveries.status = 'pending';
