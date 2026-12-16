@@ -165,7 +165,7 @@ ORDER BY amount ASC
 LIMIT 1;
 
 --je vais calculer le montant total des livraisons effectuées pendant un mois précis.
-SELECT * FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-30' AND status IN('delivered');
+SELECT SUM(amount) FROM deliveries WHERE delivery_date BETWEEN '2026-04-01' AND '2026-04-30' AND status IN('delivered');
 
 
 --je vais calculer le nombre total des livraisons effectuées pendant un mois précis.
@@ -173,3 +173,13 @@ SELECT COUNT(*) FROM deliveries
 WHERE delivery_date 
 BETWEEN '2026-12-01' AND '2026-12-30' 
 AND status IN('delivered');
+
+--je vais afficher chaque livraison avec le nom du livreur responsable en utilisant une jointure.
+SELECT 
+couriers.name, 
+deliveries.order_reference, 
+deliveries.courier_id
+FROM couriers
+INNER JOIN deliveries
+ON couriers.id = deliveries.courier_id
+ORDER BY deliveries.courier_id ASC;
