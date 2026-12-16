@@ -74,7 +74,7 @@ VALUES
 ('ORD-020', 'Cake delivery', 160.00, 'pending', '2026-07-20', 2),
 ('ORD-021', 'Tablet delivery', 3200.00, 'delivered', '2026-08-21', 3),
 ('ORD-022', 'School supplies', 140.00, 'pending', '2026-02-22', 4),
-('ORD-023', 'Handbag delivery', 670.00, 'delivered', '2026-12-23', 5),
+('ORD-023', 'Handbag delivery', 670.00, 'delivered', '20USE delivery_service;26-12-23', 5),
 ('ORD-024', 'Flower delivery', 100.00, 'pending', '2026-06-24', 6),
 ('ORD-025', 'Camera delivery', 4500.00, 'delivered', '2026-11-25', 1),
 ('ORD-026', 'Sandwich order', 65.00, 'pending', '2026-10-26', 2),
@@ -239,3 +239,13 @@ ON couriers.id = deliveries.courier_id
 GROUP BY couriers.id, couriers.name
 HAVING total_deliveries_amount > 5000
 ORDER BY total_deliveries_amount DESC;
+
+--je vais identifier le mois pendant lequel le montant total des livraisons était le plus élevé.
+USE delivery_service;
+SELECT
+MONTH(deliveries.delivery_date) AS mois,
+SUM(deliveries.amount) AS total_deliveries_amount
+FROM deliveries
+GROUP BY mois
+ORDER BY total_deliveries_amount DESC
+LIMIT 1;
