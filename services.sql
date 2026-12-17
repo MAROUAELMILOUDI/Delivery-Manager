@@ -258,3 +258,6 @@ amount
 FROM deliveries
 WHERE amount > ( SELECT AVG(amount) FROM deliveries)
 ORDER BY amount DESC;
+
+--je vais comparer le montant total des livraisons entre deux mois différents.
+USE delivery_service;
