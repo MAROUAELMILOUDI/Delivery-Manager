@@ -1,3 +1,4 @@
+--je vais créer une base de données nommée delivery_service.
 CREATE DATABASE delivery_service;
 
 SHOW DATABASES;
@@ -175,10 +176,10 @@ BETWEEN '2026-12-01' AND '2026-12-30'
 AND status IN('delivered');
 
 --je vais afficher chaque livraison avec le nom du livreur responsable en utilisant une jointure.
+USE delivery_service;
 SELECT 
 couriers.name, 
-deliveries.order_reference, 
-deliveries.courier_id
+deliveries.order_reference
 FROM couriers
 INNER JOIN deliveries
 ON couriers.id = deliveries.courier_id
@@ -261,3 +262,9 @@ ORDER BY amount DESC;
 
 --je vais comparer le montant total des livraisons entre deux mois différents.
 USE delivery_service;
+SELECT
+MONTH(deliveries.delivery_date) AS month,
+SUM(deliveries.amount) AS total_deliveries_amount
+FROM deliveries
+WHERE MONTH(deliveries.delivery_date) IN(1, 2)
+GROUP BY MONTH(deliveries.delivery_date);
